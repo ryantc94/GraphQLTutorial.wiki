@@ -1,0 +1,96 @@
+
+* This tutorial teaches you how to build an _idiomatic_ GraphQL server.
+
+## Technologies Used
+1. graphql-yoga: GraphQL server implementation built ontop of express.
+2. Prisma: GraphQL database proxy, the API part. Provides realtime CRUD.
+3. graphql-config
+4. GraphQL Bindings: Binding functions to API.
+5. GraphQL Playground: GraphQL IDE
+
+## [https://github.com/graphcool/graphql-yoga](GraphQL-Yoga)
+* Fully featured GraphQL server bases on ExpressJS and other libraries (graphql-playground).
+
+> Here’s a list of its features:
+GraphQL spec-compliant
+Supports file upload
+Realtime functionality with GraphQL subscriptions
+Works with TypeScript typings
+Out-of-the-box support for GraphQL Playground
+Extensible via Express middlewares
+Resolves custom directives in your GraphQL schema
+Query performance tracing
+Accepts both application/json and application/graphql content-types
+Runs everywhere: Can be deployed via now, up, AWS Lambda, Heroku etc.
+
+## Getting Started
+
+```javascript
+const { GraphQLServer } = require('graphql-yoga')
+
+/*
+typeDefs constant defines GraphQL schema. This defines a Query type with one field info.
+The '!' means that info can never be null.
+*/
+const typeDefs = `
+type Query {
+	info: String!
+}
+`
+/*
+resolvers Object is the actual implementation of GraphQL Schema.
+*/
+const resolvers = {
+	Query: {
+		info: () => `This is the API of a Hackernews Clone`
+	}
+}
+/*
+typeDefs and resolvers are bundled and passed to GraphQLServer imported from graphql-yoga
+*/
+const server =  new GraphQLServer({
+	typeDefs,
+	resolvers,
+})
+
+server.start(() => console.log(`Server is running on http://localhost:4000`))
+```
+* **graphql-playground* is used by graphql-yoga to have a UI for graphql server.
+* **graphql-js** (used in graphql-yoga) reference implementation ensures that the return types of your resolvers adhere to the type definitions from your GraphQL schema
+
+### GraphQL Schema
+* **GraphQL Schemas** are usually written in SDL, they have special root types that correspond to the 3 operation types offered by GraphQL:
+1. Query
+2. Mutation
+3. Subscription
+* Field on root types are called **root fields** which define the available API, _root types must start with a root field_.
+
+* When the type of a root field is an object type, you can further expand the query (or mutation/subscription) with fields of that object type. The expanded part is called **selection set**.
+* When querying an object type you must query at least one of its fields in a selection set.
+
+```javascript
+type Query {
+  users: [User!]!
+  user(id: ID!): User
+}
+
+type Mutation {
+  createUser(name: String!): User!
+}
+
+type User {
+  id: ID!
+  name: String!
+}
+```
+Additional resource: https://blog.graph.cool/graphql-server-basics-the-schema-ac5e2950214e?gi=8ec450721e53
+
+## A Simple Query
+* In general, when adding a new feature to the API, the process will look pretty similar every time (schema-first development):
+1. Extend the GraphQL schema definition with a new root field (and new data types, if needed)
+2. Implement corresponding resolver functions for the added fields
+* 
+
+## Glossary
+
+Crud
