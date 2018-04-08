@@ -83,13 +83,22 @@ type User {
   name: String!
 }
 ```
+`Future Research: How does GraphQL logically look for User when resolving Query (same for Mongoose)??? kinda explained below`
 Additional resource: https://blog.graph.cool/graphql-server-basics-the-schema-ac5e2950214e?gi=8ec450721e53
 
 ## A Simple Query
 * In general, when adding a new feature to the API, the process will look pretty similar every time (schema-first development):
 1. Extend the GraphQL schema definition with a new root field (and new data types, if needed)
 2. Implement corresponding resolver functions for the added fields
-* 
+*  _Virtually all fields on the types in a GraphQL schema have resolver functions_.
+
+### Query Resolving Process
+* GraphQL essentially only needs to call each resolver for each field, since each field has one resolver that is responsible for returning that data. So GraphQL calls each resolver and packages data in the structure of the call.
+* Every GraphQL resolver function actually receives four input arguments. The first argument being 'root' (aka parent) which is the result of the previous resolver. 
+Additional Resource: https://blog.graph.cool/graphql-server-basics-the-schema-ac5e2950214e#9d03
+
+## A Simple Mutation
+
 
 ## Glossary
 
