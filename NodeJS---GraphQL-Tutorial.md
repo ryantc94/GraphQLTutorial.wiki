@@ -94,11 +94,12 @@ Additional resource: https://blog.graph.cool/graphql-server-basics-the-schema-ac
 
 ### Query Resolving Process
 * GraphQL essentially only needs to call each resolver for each field, since each field has one resolver that is responsible for returning that data. So GraphQL calls each resolver and packages data in the structure of the call.
-* Every GraphQL resolver function actually receives four input arguments. The first argument being 'root' (aka parent) which is the result of the previous resolver. 
+* Every GraphQL resolver function actually receives four input arguments. The first argument being 'root' (aka parent) which is the result of the previous resolver. However, GraphQL can infer what to return as well.
 Additional Resource: https://blog.graph.cool/graphql-server-basics-the-schema-ac5e2950214e#9d03
 
 ## A Simple Mutation
-
+* One convenient thing about the constructor of the GraphQLServer is that typeDefs can be provided either directly as a string (as you previously did) or by referencing a file that contains your schema definition.
+* GraphQL resolvers second parameter is 'args' which carries the arguments defined by the GraphQL schema.
 
 ## Glossary
 
