@@ -101,6 +101,22 @@ Additional Resource: https://blog.graph.cool/graphql-server-basics-the-schema-ac
 * One convenient thing about the constructor of the GraphQLServer is that typeDefs can be provided either directly as a string (as you previously did) or by referencing a file that contains your schema definition.
 * GraphQL resolvers second parameter is 'args' which carries the arguments defined by the GraphQL schema.
 
+## Adding a Database
+* Typically when implementing resolvers and connecting to database there are 2 options:
+1. Directly accessing database through SQL language or NoSQL database API.
+2. Using an ORM
+* Using SQL queries on GraphQL database can be very tedious and error prone. (study SQL)
+* ORMs are a better option however are also lacking in complexity since they over simplify the solution.
+* Another solution is... **Prisma** which provides a GraphQL query engine which resolves queries. Using **Prisma Bindings** (schema stitching and schema delegation) implementing resolvers to delegate incoming queries to the Prisma Engine is easier.
+
+### Architecture
+![](https://i.imgur.com/ik5P7RO.png)
+1. Application Layer: GraphQL API (using graphql-yoga) which defines the API client applications will communicate with and is where business logic takes place. The API is of the application layer is the schema file which can be referred to as the **application schema**
+
+### Database Layer
+
+### 
+
 ## Glossary
 
 Crud
