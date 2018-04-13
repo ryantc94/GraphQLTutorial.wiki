@@ -112,7 +112,7 @@ Additional Resource: https://blog.graph.cool/graphql-server-basics-the-schema-ac
 ### Architecture
 ![](https://i.imgur.com/ik5P7RO.png)
 1. Application Layer  
-GraphQL API (using graphql-yoga) which defines the API client applications will communicate with and is where business logic takes place. The API is of the application layer is the schema file which can be referred to as the **application schema**
+* GraphQL API (using graphql-yoga) which defines the API client applications will communicate with and is where business logic takes place. The API is of the application layer is the schema file which can be referred to as the **application schema**
 
 2. Database Layer  
 * Prisma provides the database layer, a GraphQL-based interface to the database. Prisma API mirrors a database API, allowing CRUD operations on certain data types that are defined by you using SDL.
